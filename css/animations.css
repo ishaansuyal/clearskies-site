@@ -1,0 +1,275 @@
+/* ── animations.css ── Shared motion layer. Loaded after style.css (and auth.css). ──
+   Theme lives in style.css; this file only holds motion, hover, press and focus.
+   Rules of the house:
+   - Content is visible by default. Load-in effects are self-completing CSS animations;
+     only js/animations.js may hide something (.reveal-pending) while it waits for scroll.
+   - Entrances use `backwards` fill, so once finished they leave no transform behind
+     and hover states work normally.
+   - Looping motion runs only under html.motion-on (set by js/animations.js, which also
+     provides the pause control) and never under reduced motion. */
+
+:root {
+  --ease-enter:  cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-ui:     cubic-bezier(0.3, 0.7, 0.4, 1);
+  --dur-ui:      200ms;
+  --dur-nav:     240ms;
+  --dur-enter:   620ms;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ══════════════ Interaction states ══════════════ */
+
+/* ── Focus ── */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+.btn:focus-visible { outline-offset: 4px; }
+.carousel-btn:focus-visible, .carousel-dot:focus-visible { border-radius: 50%; }
+.carousel-dot:focus-visible { outline-offset: -1px; }
+
+.contact-form input,
+.contact-form textarea,
+.auth-form input {
+  transition: border-color var(--dur-ui) var(--ease-ui),
+              background-color var(--dur-ui) var(--ease-ui),
+              box-shadow var(--dur-ui) var(--ease-ui);
+}
+.contact-form input:hover,
+.contact-form textarea:hover,
+.auth-form input:hover:not(:disabled) { border-color: rgba(240, 201, 160, 0.34); }
+.contact-form input:focus,
+.contact-form textarea:focus,
+.auth-form input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(240, 201, 160, 0.16);
+}
+
+/* ── Buttons ── */
+.btn {
+  transition: background-color var(--dur-ui) var(--ease-ui),
+              color var(--dur-ui) var(--ease-ui),
+              border-color var(--dur-ui) var(--ease-ui),
+              box-shadow var(--dur-ui) var(--ease-ui),
+              transform var(--dur-ui) var(--ease-ui);
+}
+.btn:hover {
+  background: #F7DCBF;
+  border-color: #F7DCBF;
+  color: var(--bg-deep);
+  box-shadow: 0 8px 20px -10px rgba(10, 18, 20, 0.75);
+  transform: translateY(-1px);
+}
+.btn-outline:hover {
+  background: rgba(240, 201, 160, 0.13);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.btn:active { transform: translateY(0) scale(0.985); box-shadow: none; transition-duration: 80ms; }
+.btn[disabled] { transform: none; box-shadow: none; cursor: progress; opacity: 0.7; }
+
+.btn-ghost, .inline-link, .social-link {
+  transition: color var(--dur-ui) var(--ease-ui),
+              border-color var(--dur-ui) var(--ease-ui),
+              background-color var(--dur-ui) var(--ease-ui);
+}
+.social-link:hover { background: var(--accent-faint); }
+
+/* ── Header nav ── */
+body > nav .nav-links a { position: relative; }
+@media (min-width: 761px) {
+  body > nav .nav-links a { padding: 8px 0; }
+  body > nav .nav-links a::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0.1em; bottom: 3px;
+    height: 1px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--dur-nav) var(--ease-enter);
+  }
+  body > nav .nav-links a:hover::after,
+  body > nav .nav-links a:focus-visible::after,
+  body > nav .nav-links a.active::after { transform: scaleX(1); }
+}
+@media (max-width: 760px) {
+  /* Same open/closed class as before, but closed is now "hidden" instead of
+     "display: none", so it can ease and still stays out of the tab order. */
+  .nav-links {
+    display: flex;
+    gap: 0;
+    padding: 10px 28px 14px;
+    max-height: calc(100vh - 62px);
+    max-height: calc(100dvh - 62px);
+    overflow-y: auto;
+    visibility: hidden;
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 280ms var(--ease-enter),
+                opacity var(--dur-ui) var(--ease-ui),
+                visibility 0s linear 280ms;
+  }
+  .nav-links.open {
+    visibility: visible;
+    opacity: 1;
+    clip-path: inset(0);
+    transition-delay: 0s;
+  }
+  .nav-links a { display: block; padding: 12px 0; }
+}
+
+/* ── Cards ── Only cards that contain a link of their own respond to hover. */
+.press-card, .award-card, .stat-card {
+  transition: transform var(--dur-nav) var(--ease-enter),
+              border-color var(--dur-nav) var(--ease-ui),
+              box-shadow var(--dur-nav) var(--ease-ui);
+}
+@media (hover: hover) {
+  .press-card:has(.press-link):hover,
+  .award-card:has(.press-link):hover,
+  .stat-card:has(> p > a):hover {
+    transform: translateY(-3px);
+    border-top-color: rgba(240, 201, 160, 0.34);
+    border-right-color: rgba(240, 201, 160, 0.34);
+    border-bottom-color: rgba(240, 201, 160, 0.34);
+    box-shadow: inset 0 1px 0 rgba(240, 201, 160, 0.06), 0 20px 34px -20px rgba(10, 18, 20, 0.75);
+  }
+}
+.press-link {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  transition: text-decoration-color var(--dur-ui) var(--ease-ui);
+}
+.press-link:hover { color: var(--accent); text-decoration-color: currentColor; }
+
+/* ── Carousel ── */
+.carousel-track { transition: transform 560ms var(--ease-enter); }
+.carousel-slide img { transition: opacity 420ms var(--ease-ui); }
+.carousel-slide img.is-loading { opacity: 0; }
+.carousel-btn {
+  transition: background-color var(--dur-ui) var(--ease-ui),
+              border-color var(--dur-ui) var(--ease-ui),
+              transform var(--dur-ui) var(--ease-ui);
+}
+.carousel-btn:hover { background: var(--bg-raised); border-color: rgba(240, 201, 160, 0.45); }
+.carousel-btn:active { transform: translateY(-50%) scale(0.94); transition-duration: 80ms; }
+.carousel-dot::before { transition: background-color var(--dur-ui) var(--ease-ui), transform var(--dur-ui) var(--ease-ui); }
+.carousel-dot:hover::before { background: rgba(240, 201, 160, 0.75); }
+.carousel-dot.active::before { transform: scale(1.2); }
+
+/* ── Pause control (added to the footer by js/animations.js) ── */
+.motion-toggle {
+  display: block;
+  margin-top: 12px;
+  padding: 6px 0;
+  background: none;
+  border: none;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-decoration-color: rgba(169, 198, 193, 0.4);
+  text-underline-offset: 4px;
+  cursor: pointer;
+  transition: color var(--dur-ui) var(--ease-ui);
+}
+.motion-toggle:hover { color: var(--accent); }
+
+/* ══════════════ Motion ══════════════ */
+@media (prefers-reduced-motion: no-preference) {
+
+  @keyframes rise-in   { from { opacity: 0; transform: translateY(12px); } }
+  @keyframes fade-in   { from { opacity: 0; } }
+  @keyframes bar-rise  { from { transform: scaleY(0.04); } }
+  @keyframes settle    { 0% { opacity: 0; } 45% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes cue-nudge { 50% { transform: rotate(45deg) translate(3px, 3px); } }
+
+  /* ── Hero: one overlapping gesture, settled in about a second ── */
+  .hero-brand       { animation: rise-in var(--dur-enter) var(--ease-enter) backwards; }
+  .hero-text h1     { animation: rise-in 700ms var(--ease-enter) 70ms backwards; }
+  .hero-text .mission { animation: rise-in var(--dur-enter) var(--ease-enter) 170ms backwards; }
+  .hero-cta .btn    { animation: rise-in var(--dur-enter) var(--ease-enter) 260ms backwards; }
+  .hero-cta .btn + .btn { animation-delay: 330ms; }
+  .sensor-unit      { animation: rise-in 800ms var(--ease-enter) 140ms backwards; }
+
+  /* One quiet highlight as the panel lands */
+  .sensor-unit::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    border: 1px solid rgba(240, 201, 160, 0.5);
+    box-shadow: 0 0 36px rgba(240, 201, 160, 0.12);
+    pointer-events: none;
+    opacity: 0;
+    animation: settle 1500ms ease-in-out 620ms;
+  }
+  .mini-bar {
+    transform-origin: bottom;
+    animation: bar-rise 560ms var(--ease-enter) backwards;
+    animation-delay: calc(260ms + var(--i, 0) * 28ms);
+  }
+
+  /* ── Page headers, 404, login, dashboard ── */
+  .page-header > .container > *,
+  .error-page > * { animation: rise-in var(--dur-enter) var(--ease-enter) backwards; }
+  .page-header > .container > :nth-child(2), .error-page > :nth-child(2) { animation-delay: 60ms; }
+  .page-header > .container > :nth-child(3), .error-page > :nth-child(3) { animation-delay: 120ms; }
+  .page-header > .container > :nth-child(4), .error-page > :nth-child(4) { animation-delay: 180ms; }
+
+  .auth-card { animation: rise-in 420ms var(--ease-enter) backwards; }
+  .auth-alert.show { animation: fade-in var(--dur-ui) var(--ease-ui); }
+  .form-success.show { animation: rise-in 320ms var(--ease-enter); }
+  .dash-main .summary-card, .dash-main .panel { animation: fade-in 320ms var(--ease-ui); }
+
+  /* ── Scroll cue: three nudges, then rests ── */
+  .scroll-cue { animation: fade-in 600ms var(--ease-ui) 900ms backwards; }
+  .scroll-cue-arrow { animation: cue-nudge 1.5s ease-in-out 1.2s 3; }
+
+  /* ── Ambient drift (pausable) ── Clouds only: the light zones are nearly screen-sized,
+     so moving them costs scroll frames for something too faint to notice. */
+  @keyframes drift-a { from { transform: translate3d(-18px, 0, 0); } to { transform: translate3d(26px, 7px, 0); } }
+  @keyframes drift-b { from { transform: translate3d(22px, 4px, 0); } to { transform: translate3d(-30px, -6px, 0); } }
+
+  .motion-on .cloud::before   { animation: drift-a 34s ease-in-out infinite alternate; will-change: transform; }
+  .motion-on .cloud-2::before { animation-name: drift-b; animation-duration: 44s; animation-delay: -11s; }
+  .motion-on .cloud-3::before { animation-duration: 38s; animation-delay: -20s; }
+  .motion-on .cloud-4::before { animation-name: drift-b; animation-duration: 52s; animation-delay: -30s; }
+  .motion-on .cloud-5::before { animation-duration: 47s; animation-delay: -8s; }
+  .motion-on .status-dot      { animation: blink 3.2s ease-in-out infinite; }
+
+  .motion-paused .cloud::before,
+  .scene-clear .cloud::before { animation-play-state: paused; }
+  .motion-paused .status-dot  { animation: none; }
+
+  /* ── Scroll reveals: opacity only, so observers still see true geometry ── */
+  .motion-on .reveal-pending { opacity: 0; }
+}
+@media print { .reveal-pending { opacity: 1 !important; } }
+
+/* ══════════════ Reduced motion: a finished, still page ══════════════ */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+  .btn:hover, .btn:active,
+  .press-card:hover, .award-card:hover, .stat-card:hover { transform: none !important; }
+  .carousel-btn:active { transform: translateY(-50%); }
+  .scene-sky { opacity: 0.7; }
+}

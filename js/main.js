@@ -2,17 +2,28 @@
 const toggle = document.querySelector('.nav-toggle');
 const navLinks = document.querySelector('.nav-links');
 if (toggle && navLinks) {
-  toggle.addEventListener('click', () => {
-    toggle.classList.toggle('open');
-    navLinks.classList.toggle('open');
-  });
+  const setMenu = open => {
+    toggle.classList.toggle('open', open);
+    navLinks.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+  };
+  navLinks.id = navLinks.id || 'nav-links';
+  toggle.setAttribute('aria-controls', navLinks.id);
+  setMenu(false);
+
+  toggle.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
   navLinks.querySelectorAll('a').forEach(a => {
-    a.addEventListener('click', () => {
-      toggle.classList.remove('open');
-      navLinks.classList.remove('open');
-    });
+    a.addEventListener('click', () => setMenu(false));
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || !navLinks.classList.contains('open')) return;
+    setMenu(false);
+    toggle.focus();
   });
 }
+
+/* ── Motion preference ── */
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 /* ── Sensor readout animation ── */
 const readingEl = document.getElementById('reading-value');
@@ -20,29 +31,41 @@ const markerEl  = document.getElementById('scale-marker');
 
 const TARGET_READING = 2.4;
 const MAX_SCALE      = 8.0;
-const ANIM_DURATION  = 1800;
+const ANIM_DURATION  = 1500;
 
+/* The markup already holds the final value and marker position, so skipping the
+   animation (reduced motion, no JS, a late script) simply leaves the finished panel.
+   Number and marker share one eased timeline. */
 function animateReading() {
-  if (!readingEl) return;
-  const start = performance.now();
+  if (!readingEl || reducedMotion.matches) return;
 
-  function tick(now) {
-    const elapsed  = Math.min(now - start, ANIM_DURATION);
-    const progress = elapsed / ANIM_DURATION;
-    const eased    = 1 - Math.pow(1 - progress, 3);
+  // Script arrived after the panel had already faded in? Don't rewind what's on screen.
+  const panel = readingEl.closest('.sensor-unit');
+  const entrance = panel && panel.getAnimations ? panel.getAnimations()[0] : null;
+  if (!entrance || entrance.currentTime > 400) return;
+
+  const finalOffset = markerEl
+    ? (TARGET_READING / MAX_SCALE) * markerEl.parentElement.clientWidth
+    : 0;
+
+  function render(eased) {
     readingEl.textContent = (eased * TARGET_READING).toFixed(1);
+    if (markerEl) markerEl.style.transform = `translateX(calc(-50% - ${(1 - eased) * finalOffset}px))`;
+  }
 
-    if (progress < 1) {
+  const start = performance.now();
+  function tick(now) {
+    const progress = Math.min(Math.max((now - start) / ANIM_DURATION, 0), 1);
+    if (progress < 1 && !reducedMotion.matches) {
+      render(1 - Math.pow(1 - progress, 3));
       requestAnimationFrame(tick);
     } else {
       readingEl.textContent = TARGET_READING.toFixed(1);
-      if (markerEl) {
-        const pct = (TARGET_READING / MAX_SCALE) * 100;
-        markerEl.style.left = pct + '%';
-      }
+      if (markerEl) markerEl.style.transform = '';
     }
   }
 
+  render(0);
   requestAnimationFrame(tick);
 }
 
@@ -59,6 +82,7 @@ function buildBars() {
     const bar = document.createElement('div');
     bar.className = 'mini-bar';
     bar.style.height = ((val / max) * 100) + '%';
+    bar.style.setProperty('--i', i); // stagger position, used by animations.css
     if (val >= 4.0)                     bar.classList.add('b-spike');
     else if (i === readings.length - 1) bar.classList.add('b-current');
     chartEl.appendChild(bar);
@@ -84,8 +108,12 @@ const submitBtn  = form ? form.querySelector('button[type="submit"]') : null;
 if (form && typeof emailjs !== 'undefined') {
   emailjs.init('ZtpWB9G3Fv1F83b18');
 
+  const successHTML = successMsg ? successMsg.innerHTML : '';
+
   form.addEventListener('submit', async e => {
     e.preventDefault();
+    if (successMsg) successMsg.classList.remove('show', 'is-error');
+    submitBtn.style.minWidth = submitBtn.offsetWidth + 'px'; // hold size while the label changes
     submitBtn.textContent = 'Sending...';
     submitBtn.disabled = true;
 
@@ -99,9 +127,15 @@ if (form && typeof emailjs !== 'undefined') {
     try {
       await emailjs.send('service_cjuo8d6', 'template_hstt2br', params);
       form.reset();
-      if (successMsg) successMsg.classList.add('show');
+      if (successMsg) {
+        successMsg.innerHTML = successHTML;
+        successMsg.classList.add('show');
+      }
     } catch {
-      alert('Could not send message. Please try again or reach out on Instagram.');
+      if (successMsg) {
+        successMsg.textContent = 'Could not send message. Please try again or reach out on Instagram.';
+        successMsg.classList.add('is-error', 'show');
+      }
     } finally {
       submitBtn.textContent = 'Send Message';
       submitBtn.disabled = false;
@@ -110,11 +144,12 @@ if (form && typeof emailjs !== 'undefined') {
 }
 
 /* ── Photo collage ── */
-/* Add new photos here: drop the file in images/, then add a line below. */
+/* Add new photos here: drop the file in images/, then add a line below.
+   w and h are the image's pixel size; they reserve space while it loads. */
 const PHOTOS = [
-  { src: 'images/who13-interview.png', alt: 'Ishaan Suyal being interviewed in the WHO 13 studio', caption: 'WHO 13 studio interview · Des Moines, IA' },
-  { src: 'images/win.png', alt: 'Ishaan Suyal accepting 2nd Place in Engineering at SSTFI', caption: '2nd Place Engineering · SSTFI, Ames, IA' },
-  { src: 'images/green-iowa-americorps.jpeg', alt: 'Ishaan Suyal presenting ClearSkies to Green Iowa AmeriCorps', caption: 'Presenting to Green Iowa AmeriCorps · Des Moines, IA' },
+  { src: 'images/who13-interview.png', w: 960, h: 540, alt: 'Ishaan Suyal being interviewed in the WHO 13 studio', caption: 'WHO 13 studio interview · Des Moines, IA' },
+  { src: 'images/win.png', w: 960, h: 540, alt: 'Ishaan Suyal accepting 2nd Place in Engineering at SSTFI', caption: '2nd Place Engineering · SSTFI, Ames, IA' },
+  { src: 'images/green-iowa-americorps.jpeg', w: 1600, h: 1200, alt: 'Ishaan Suyal presenting ClearSkies to Green Iowa AmeriCorps', caption: 'Presenting to Green Iowa AmeriCorps · Des Moines, IA' },
 ];
 
 function buildCarousel() {
@@ -131,8 +166,15 @@ function buildCarousel() {
     slide.className = 'carousel-slide';
 
     const img = document.createElement('img');
-    img.src = photo.src;
+    if (photo.w && photo.h) { img.width = photo.w; img.height = photo.h; }
     img.alt = photo.alt;
+    img.src = photo.src;
+    if (!img.complete) {
+      const loaded = () => img.classList.remove('is-loading');
+      img.classList.add('is-loading');
+      img.addEventListener('load', loaded, { once: true });
+      img.addEventListener('error', loaded, { once: true });
+    }
     slide.appendChild(img);
 
     if (photo.caption) {
@@ -157,7 +199,11 @@ function buildCarousel() {
   function goTo(i) {
     index = (i + PHOTOS.length) % PHOTOS.length;
     track.style.transform = `translateX(-${index * 100}%)`;
-    dots.forEach((d, di) => d.classList.toggle('active', di === index));
+    dots.forEach((d, di) => {
+      d.classList.toggle('active', di === index);
+      d.setAttribute('aria-current', String(di === index));
+    });
+    [...track.children].forEach((s, si) => s.setAttribute('aria-hidden', String(si !== index)));
   }
 
   if (prevBtn) prevBtn.addEventListener('click', () => goTo(index - 1));
@@ -171,50 +217,85 @@ function buildCarousel() {
   goTo(0);
 }
 
-/* ── Atmosphere: sky → ground scene ── */
-function initScene() {
-  const ground = document.querySelector('.scene-ground');
-  const clouds = document.querySelectorAll('.cloud');
-  if (!ground) return;
+/* ── Scroll pipeline ──
+   One passive listener, one frame, shared by the atmosphere and the scroll cue.
+   Page height is read when layout changes, not on every scroll. */
+const scrollTasks = [];
 
-  function update() {
-    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = scrollable > 0 ? Math.min(Math.max(window.scrollY / scrollable, 0), 1) : 0;
+function initScrollPipeline() {
+  if (!scrollTasks.length) return;
+  const page = document.documentElement;
+  let scrollable = 0;
+  let ticking = false;
 
-    ground.style.opacity = Math.min(progress / 0.7, 1);
-
-    const cloudOpacity = Math.max(1 - progress / 0.35, 0);
-    clouds.forEach((cloud, i) => {
-      cloud.style.opacity = cloudOpacity;
-      cloud.style.transform = `translate(${progress * -30}px, ${progress * -(30 + i * 12)}px)`;
-    });
+  function run() {
+    ticking = false;
+    const y = window.scrollY;
+    scrollTasks.forEach(task => task(y, scrollable, window.innerHeight));
+  }
+  function request() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(run);
+  }
+  function measure() {
+    scrollable = page.scrollHeight - window.innerHeight;
+    request();
   }
 
-  let ticking = false;
-  window.addEventListener('scroll', () => {
-    if (!ticking) {
-      requestAnimationFrame(() => { update(); ticking = false; });
-      ticking = true;
+  window.addEventListener('scroll', request, { passive: true });
+  window.addEventListener('resize', measure);
+  window.addEventListener('load', measure);
+  if ('ResizeObserver' in window) new ResizeObserver(measure).observe(document.body);
+  reducedMotion.addEventListener('change', request);
+
+  scrollable = page.scrollHeight - window.innerHeight;
+  run();
+}
+
+const clamp01 = n => Math.min(Math.max(n, 0), 1);
+
+/* ── Atmosphere: sky → ground scene ──
+   Scroll drives opacity and a small parallax here. The slow ambient drift is CSS, on
+   each cloud's ::before (see animations.css), so the two never share a transform. */
+function initScene() {
+  const scene  = document.querySelector('.scene');
+  const sky    = document.querySelector('.scene-sky');
+  const ground = document.querySelector('.scene-ground');
+  const clouds = [...document.querySelectorAll('.cloud')];
+  if (!scene || !sky || !ground) return;
+
+  scrollTasks.push((y, scrollable, viewport) => {
+    if (reducedMotion.matches) { // stable, static atmosphere
+      [sky, ground, ...clouds].forEach(el => { el.style.opacity = ''; el.style.transform = ''; });
+      scene.style.removeProperty('--sky-light');
+      return;
     }
-  }, { passive: true });
-  window.addEventListener('resize', update);
-  update();
+    const progress = scrollable > 0 ? clamp01(y / scrollable) : 0;
+    const descent  = clamp01(y / (viewport * 0.4)); // leaving the first screen
+    const cloudOpacity = clamp01(1 - progress / 0.35);
+    const reach = window.innerWidth <= 720 ? 0.5 : 1;
+
+    // The sky dims as the first screen leaves, so text passing under the nav stays readable.
+    sky.style.opacity    = 1 - 0.95 * descent;
+    ground.style.opacity = clamp01(progress / 0.7);
+    scene.style.setProperty('--sky-light', (1 - 0.75 * descent).toFixed(3));
+    scene.classList.toggle('scene-clear', cloudOpacity === 0);
+
+    clouds.forEach((cloud, i) => {
+      cloud.style.opacity = cloudOpacity;
+      cloud.style.transform = `translate3d(${progress * -30 * reach}px, ${progress * -(30 + i * 12) * reach}px, 0)`;
+    });
+  });
 }
 
 /* ── Scroll cue ── */
 function initScrollCue() {
   const cue = document.getElementById('scroll-cue');
   if (!cue) return;
-
-  const hasMoreBelow = () => document.documentElement.scrollHeight - window.innerHeight > 120;
-
-  function update() {
-    cue.classList.toggle('hidden', !hasMoreBelow() || window.scrollY > 80);
-  }
-
-  window.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update);
-  update();
+  scrollTasks.push((y, scrollable) => {
+    cue.classList.toggle('hidden', scrollable <= 120 || y > 80);
+  });
 }
 
 /* ── Init ── */
@@ -226,4 +307,5 @@ document.addEventListener('DOMContentLoaded', () => {
   setInterval(updateSensorTime, 1000);
   initScene();
   initScrollCue();
+  initScrollPipeline();
 });

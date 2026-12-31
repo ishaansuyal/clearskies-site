@@ -13,6 +13,8 @@
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="apple-touch-icon" href="favicon.png">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/hardware-showcase.css">
 </head>
 <body>
 
@@ -37,7 +39,7 @@
       <span></span><span></span><span></span>
     </button>
     <ul class="nav-links">
-      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="index.html" class="active" aria-current="page">Home</a></li>
       <li><a href="login.html">Device Login</a></li>
       <li><a href="recognition.html">Recognition</a></li>
       <li><a href="team.html">Team</a></li>
@@ -83,7 +85,7 @@
 
       <div class="reading-display">
         <div class="reading-label">Current Radon Level</div>
-        <div class="reading-value" id="reading-value">0.0</div>
+        <div class="reading-value" id="reading-value">2.4</div>
         <div class="reading-unit">pCi / L</div>
       </div>
 
@@ -97,7 +99,7 @@
             <div class="scale-seg seg-moderate"></div>
             <div class="scale-seg seg-action"></div>
           </div>
-          <div class="scale-marker" id="scale-marker"></div>
+          <div class="scale-marker" id="scale-marker" style="left:30%"></div>
         </div>
         <div class="scale-labels">
           <span>0</span>
@@ -222,6 +224,41 @@
 
 <div class="divider"></div>
 
+<!-- ── Technology: hardware teardown ── -->
+<section class="section hw" id="technology"
+  data-three="js/vendor/three-showcase.min.js"
+  data-radoneye="assets/models/radoneye-rd200.glb"
+  data-internals="assets/models/detector-internals.glb"
+  data-esp32="assets/models/esp32-devkit-v1.glb">
+  <div class="hw-track">
+    <div class="hw-pin">
+      <div class="container">
+        <div class="section-label">The Technology</div>
+        <h2 class="section-title">Inside ClearSkies.</h2>
+        <p class="section-sub">From radon detection to remote monitoring.</p>
+
+        <div class="hw-viewport" tabindex="0" role="group" aria-label="3D teardown of the RadonEye RD200 radon detector beside the ESP32 gateway. Left and right arrow keys turn it, plus and minus zoom. The parts are described below.">
+          <img class="hw-poster" src="assets/models/hardware-still.webp" width="1184" height="620" alt="The RadonEye RD200 taken apart: white shell, top cap with display, perforated metal ionization chamber, round circuit board and base, with the separate ESP32 board beside it" loading="lazy" decoding="async">
+          <div class="hw-tags" aria-hidden="true"></div>
+        </div>
+
+        <div class="hw-foot">
+          <p>Internal components are illustrative representations of the sensing architecture.</p>
+          <div class="hw-live"><span class="hw-hint">Drag to turn.</span><button type="button" class="hw-replay" hidden>Replay</button></div>
+        </div>
+
+        <dl class="hw-text">
+          <div><dt data-hw-part="chamber">Pulsed ionization chamber</dt><dd data-short="Air drifts in. Each radon decay leaves a tiny charge.">Room air drifts through the perforated metal chamber. Each radon decay inside leaves a tiny electrical charge, which the central probe collects.</dd></div>
+          <div><dt data-hw-part="electronics">Signal-processing electronics</dt><dd data-short="Amplifies each pulse, cancels noise, counts decays.">Amplifies each pulse, uses a second probe to cancel electrical noise, and turns the count into a radon reading.</dd></div>
+          <div><dt data-hw-part="esp">ESP32 Wi-Fi gateway</dt><dd data-short="Added by ClearSkies. Sends each reading over Wi-Fi.">Added by ClearSkies as a separate board. It collects readings from the detector over Bluetooth LE and sends them over Wi-Fi, so they can be checked from anywhere.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
 <!-- ── Deployment ── -->
 <section class="section">
   <div class="container">
@@ -242,12 +279,12 @@
         <h3>Communities</h3>
       </div>
       <div class="stat-card">
-        <div class="stat-number">~4,800</div>
+        <div class="stat-number" data-count-to="4800" data-count-prefix="~">~4,800</div>
         <h3>People protected</h3>
       </div>
     </div>
 
-    <p class="text-muted mt-24" style="font-size:0.88rem;">
+    <p class="mt-24" style="font-size:0.88rem; color:var(--text-on-sky);">
       Want to bring ClearSkies to your community?
       <a href="contact.html">Get in touch</a>.
     </p>
@@ -336,5 +373,7 @@
 </div>
 
 <script src="js/main.js"></script>
+<script src="js/animations.js"></script>
+<script src="js/hardware-showcase.js"></script>
 </body>
 </html>
