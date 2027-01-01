@@ -1,0 +1,26 @@
+measure,type,label,value
+Daily range,sensor-days,0 to 0.5,7
+Daily range,sensor-days,0.5 to 1,55
+Daily range,sensor-days,1 to 2,55
+Daily range,sensor-days,2 to 4,22
+Daily range,sensor-days,4 to 8,10
+Daily range,sensor-days,8 or more,1
+Daily range,statistic (pCi/L),Minimum,0.324
+Daily range,statistic (pCi/L),25th percentile,0.811
+Daily range,statistic (pCi/L),Median,1.203
+Daily range,statistic (pCi/L),75th percentile,1.892
+Daily range,statistic (pCi/L),90th percentile,3.143
+Daily range,statistic (pCi/L),Maximum,14.568
+Daily range,statistic (pCi/L),Mean,1.68
+Daily standard deviation,sensor-days,0 to 0.25,72
+Daily standard deviation,sensor-days,0.25 to 0.5,54
+Daily standard deviation,sensor-days,0.5 to 1,16
+Daily standard deviation,sensor-days,1 to 2,6
+Daily standard deviation,sensor-days,2 to 4,2
+Daily standard deviation,statistic (pCi/L),Minimum,0.075
+Daily standard deviation,statistic (pCi/L),25th percentile,0.177
+Daily standard deviation,statistic (pCi/L),Median,0.257
+Daily standard deviation,statistic (pCi/L),75th percentile,0.395
+Daily standard deviation,statistic (pCi/L),90th percentile,0.666
+Daily standard deviation,statistic (pCi/L),Maximum,3.684
+Daily standard deviation,statistic (pCi/L),Mean,0.379

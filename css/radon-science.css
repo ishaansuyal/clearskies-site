@@ -1,0 +1,37 @@
+/* ── radon-science.css ── "How radon enters your home", on the homepage. ──
+   Layout, sticky stage and caption come from hardware-showcase.css; this adds only what differs. */
+.rs.hw:not(.is-scrolly) { padding-top: 0; }
+.rs .hw-viewport canvas { cursor: default; touch-action: auto; } /* nothing to drag: scrolling is never intercepted */
+.rs.is-scrolly .hw-track { height: 250vh; }
+
+.rs-leaders { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.rs-leaders polyline { fill: none; stroke: var(--accent); stroke-width: 1; stroke-opacity: 0.6; }
+.rs-leaders circle { fill: var(--accent); }
+
+.rs-note { position: absolute; top: 0; left: 0; width: max-content; max-width: 196px; }
+.rs-note-left { text-align: right; }
+.rs-note strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  line-height: 20px;
+  color: var(--accent);
+}
+.rs-note span { display: block; font-size: 0.8rem; line-height: 1.45; color: var(--text-on-sky); }
+.is-compact .rs-note { max-width: 128px; }
+.is-compact .rs-note span, .is-tall .rs-note span { display: none; }
+.is-tall .rs-note { max-width: 46%; }
+.is-tall .rs-note strong { font-size: 0.68rem; line-height: 1.45; }
+.rs .hw-foot p { max-width: 640px; }
+.rs-source { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.rs .hw-live { display: flex; } /* keeps the source link when the 3D view is unavailable */
+.rs .hw-replay[hidden] { display: none; }
+
+@media (min-width: 1000px) {
+  .rs .hw-text { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 760px) {
+  .rs .hw-viewport { height: min(104vw, 520px); }
+}

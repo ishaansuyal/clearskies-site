@@ -25,81 +25,6 @@ if (toggle && navLinks) {
 /* ── Motion preference ── */
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-/* ── Sensor readout animation ── */
-const readingEl = document.getElementById('reading-value');
-const markerEl  = document.getElementById('scale-marker');
-
-const TARGET_READING = 2.4;
-const MAX_SCALE      = 8.0;
-const ANIM_DURATION  = 1500;
-
-/* The markup already holds the final value and marker position, so skipping the
-   animation (reduced motion, no JS, a late script) simply leaves the finished panel.
-   Number and marker share one eased timeline. */
-function animateReading() {
-  if (!readingEl || reducedMotion.matches) return;
-
-  // Script arrived after the panel had already faded in? Don't rewind what's on screen.
-  const panel = readingEl.closest('.sensor-unit');
-  const entrance = panel && panel.getAnimations ? panel.getAnimations()[0] : null;
-  if (!entrance || entrance.currentTime > 400) return;
-
-  const finalOffset = markerEl
-    ? (TARGET_READING / MAX_SCALE) * markerEl.parentElement.clientWidth
-    : 0;
-
-  function render(eased) {
-    readingEl.textContent = (eased * TARGET_READING).toFixed(1);
-    if (markerEl) markerEl.style.transform = `translateX(calc(-50% - ${(1 - eased) * finalOffset}px))`;
-  }
-
-  const start = performance.now();
-  function tick(now) {
-    const progress = Math.min(Math.max((now - start) / ANIM_DURATION, 0), 1);
-    if (progress < 1 && !reducedMotion.matches) {
-      render(1 - Math.pow(1 - progress, 3));
-      requestAnimationFrame(tick);
-    } else {
-      readingEl.textContent = TARGET_READING.toFixed(1);
-      if (markerEl) markerEl.style.transform = '';
-    }
-  }
-
-  render(0);
-  requestAnimationFrame(tick);
-}
-
-/* ── Sensor bar chart ── */
-const readings = [1.8, 1.9, 2.0, 2.1, 1.9, 2.2, 2.3, 2.4,
-                  2.3, 2.5, 2.4, 2.6, 2.3, 4.2, 4.8, 4.1,
-                  3.2, 2.6, 2.4, 2.4];
-
-function buildBars() {
-  const chartEl = document.getElementById('mini-chart');
-  if (!chartEl) return;
-  const max = 6.0;
-  readings.forEach((val, i) => {
-    const bar = document.createElement('div');
-    bar.className = 'mini-bar';
-    bar.style.height = ((val / max) * 100) + '%';
-    bar.style.setProperty('--i', i); // stagger position, used by animations.css
-    if (val >= 4.0)                     bar.classList.add('b-spike');
-    else if (i === readings.length - 1) bar.classList.add('b-current');
-    chartEl.appendChild(bar);
-  });
-}
-
-/* ── Sensor timestamp ── */
-function updateSensorTime() {
-  const el = document.getElementById('sensor-time');
-  if (!el) return;
-  const now = new Date();
-  const h = String(now.getHours()).padStart(2, '0');
-  const m = String(now.getMinutes()).padStart(2, '0');
-  const s = String(now.getSeconds()).padStart(2, '0');
-  el.textContent = `${h}:${m}:${s}`;
-}
-
 /* ── Contact form (EmailJS) ── */
 const form       = document.getElementById('contact-form');
 const successMsg = document.getElementById('form-success');
@@ -300,11 +225,7 @@ function initScrollCue() {
 
 /* ── Init ── */
 document.addEventListener('DOMContentLoaded', () => {
-  buildBars();
   buildCarousel();
-  animateReading();
-  updateSensorTime();
-  setInterval(updateSensorTime, 1000);
   initScene();
   initScrollCue();
   initScrollPipeline();

@@ -1,0 +1,11 @@
+daily_average_pci_l,daily_peak_pci_l,sensor_days
+0 to 1,0 to 1,41
+0 to 1,1 to 2,29
+0 to 1,2 to 4,4
+0 to 1,4 or more,0
+1 to 2,1 to 2,13
+1 to 2,2 to 4,36
+1 to 2,4 or more,3
+2 to 4,2 to 4,8
+2 to 4,4 or more,12
+4 or more,4 or more,4

@@ -1,0 +1,55 @@
+{
+ "about": "Static, precomputed historical totals. Not live. See README.md.",
+ "firstDay": "2026-04-23",
+ "exportCutoff": "2026-11-12",
+ "timeZone": "America/Chicago",
+ "standardReportingIntervalMinutes": 10,
+ "legacyPeriod": [
+  "2026-04-23",
+  "2026-05-22"
+ ],
+ "standardPeriod": [
+  "2026-07-28",
+  "2026-11-12"
+ ],
+ "totalRecords": 29445,
+ "recordedDays": 138,
+ "consecutiveRecordedDays": 108,
+ "validStandardReadings": 16846,
+ "reportingCoverage": {
+  "expectedWindows": 22055,
+  "withReading": 16837,
+  "withoutReading": 5218,
+  "percent": 76.34
+ },
+ "reportingIntervals": [
+  {
+   "category": "0–10 minutes",
+   "count": 12726
+  },
+  {
+   "category": "Over 10–20 minutes",
+   "count": 3116
+  },
+  {
+   "category": "Over 20–30 minutes",
+   "count": 728
+  },
+  {
+   "category": "Over 30–40 minutes",
+   "count": 197
+  },
+  {
+   "category": "Over 40–50 minutes",
+   "count": 48
+  },
+  {
+   "category": "Over 50–60 minutes",
+   "count": 14
+  },
+  {
+   "category": "Over 60 minutes",
+   "count": 15
+  }
+ ]
+}

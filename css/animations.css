@@ -87,7 +87,7 @@
 
 /* ── Header nav ── */
 body > nav .nav-links a { position: relative; }
-@media (min-width: 761px) {
+@media (min-width: 901px) {
   body > nav .nav-links a { padding: 8px 0; }
   body > nav .nav-links a::after {
     content: '';
@@ -103,7 +103,7 @@ body > nav .nav-links a { position: relative; }
   body > nav .nav-links a:focus-visible::after,
   body > nav .nav-links a.active::after { transform: scaleX(1); }
 }
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   /* Same open/closed class as before, but closed is now "hidden" instead of
      "display: none", so it can ease and still stays out of the tab order. */
   .nav-links {
@@ -193,7 +193,6 @@ body > nav .nav-links a { position: relative; }
 
   @keyframes rise-in   { from { opacity: 0; transform: translateY(12px); } }
   @keyframes fade-in   { from { opacity: 0; } }
-  @keyframes bar-rise  { from { transform: scaleY(0.04); } }
   @keyframes settle    { 0% { opacity: 0; } 45% { opacity: 1; } 100% { opacity: 0; } }
   @keyframes cue-nudge { 50% { transform: rotate(45deg) translate(3px, 3px); } }
 
@@ -216,11 +215,6 @@ body > nav .nav-links a { position: relative; }
     pointer-events: none;
     opacity: 0;
     animation: settle 1500ms ease-in-out 620ms;
-  }
-  .mini-bar {
-    transform-origin: bottom;
-    animation: bar-rise 560ms var(--ease-enter) backwards;
-    animation-delay: calc(260ms + var(--i, 0) * 28ms);
   }
 
   /* ── Page headers, 404, login, dashboard ── */
@@ -249,11 +243,9 @@ body > nav .nav-links a { position: relative; }
   .motion-on .cloud-3::before { animation-duration: 38s; animation-delay: -20s; }
   .motion-on .cloud-4::before { animation-name: drift-b; animation-duration: 52s; animation-delay: -30s; }
   .motion-on .cloud-5::before { animation-duration: 47s; animation-delay: -8s; }
-  .motion-on .status-dot      { animation: blink 3.2s ease-in-out infinite; }
 
   .motion-paused .cloud::before,
   .scene-clear .cloud::before { animation-play-state: paused; }
-  .motion-paused .status-dot  { animation: none; }
 
   /* ── Scroll reveals: opacity only, so observers still see true geometry ── */
   .motion-on .reveal-pending { opacity: 0; }

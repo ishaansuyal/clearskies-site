@@ -1,5 +1,5 @@
 /* ── animations.js ── Scroll reveals, one count-up, and the ambient-motion switch. ──
-   Loaded after main.js on public pages. Sensor panel, atmosphere scroll, carousel and
+   Loaded after main.js on public pages. Atmosphere scroll, carousel and
    form logic stay in main.js. If this file is missing or throws, every page is still
    complete: nothing is hidden until setup below has succeeded. */
 (() => {

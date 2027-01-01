@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Insights | ClearSkies</title>
+  <meta name="description" content="Explore historical ClearSkies radon measurements: how levels vary, how often they were high, and how reliably our sensors reported.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Data Insights | ClearSkies">
+  <meta property="og:description" content="Historical radon measurements and monitoring reliability from ClearSkies.">
+  <meta property="og:image" content="https://clearskiesus.org/images/unit-photo.jpeg">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="favicon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/data-insights.css">
+</head>
+<body>
+
+<!-- ── Atmosphere: sky → ground scene ── -->
+<div class="scene" aria-hidden="true">
+  <div class="scene-sky"></div>
+  <div class="scene-ground"></div>
+  <div class="cloud cloud-1"></div>
+  <div class="cloud cloud-2"></div>
+  <div class="cloud cloud-3"></div>
+  <div class="cloud cloud-4"></div>
+  <div class="cloud cloud-5"></div>
+</div>
+
+<!-- ── Navigation ── -->
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="index.html">
+      <img src="images/logoclear.jpeg" alt="ClearSkies">
+    </a>
+    <button class="nav-toggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="login.html">Device Login</a></li>
+      <li><a href="data-insights.html" class="active" aria-current="page">Data Insights</a></li>
+      <li><a href="recognition.html">Recognition</a></li>
+      <li><a href="team.html">Team</a></li>
+      <li><a href="get-involved.html">Get Involved</a></li>
+      <li><a href="internships.html">Internships</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="di-page" data-src="assets/data/" data-explorer="js/data-explorer.js">
+
+  <!-- ── Title and headline figures ── -->
+  <header class="di-top">
+    <h1>Data Insights</h1>
+    <p class="di-period">Historical data, April 23 to November 12, 2026. Not live.</p>
+    <dl class="di-figures">
+      <div><dd>29,445</dd><dt>records</dt></div>
+      <div><dd>138</dd><dt>recorded days</dt></div>
+      <div><dd>108</dd><dt>consecutive recorded days</dt></div>
+      <div><dd>16,846</dd><dt>valid standard measurements</dt></div>
+    </dl>
+  </header>
+
+  <div class="di-board">
+    <section class="di-card di-calendar" id="di-calendar">
+      <header class="di-bar"><h2>Monitoring activity by day</h2><button type="button" class="di-i" data-title="Calendar" aria-label="About this chart" aria-describedby="i-cal">i</button><span class="sr-only" id="i-cal">Days with at least one record, not a full set.</span><div class="di-modes" role="group" aria-label="Calendar view" hidden></div></header>
+      <div class="di-scroll"><div class="di-grid"></div></div>
+      <div class="di-legend"></div>
+      <p class="di-static">Data was recorded on April 23–30, May 1–22, July 28–31, and every day from August 1 to November 12. There is no recorded data from May 23 to July 27.</p>
+    </section>
+
+    <section class="di-card " id="di-beyond">
+      <header class="di-bar"><h2>Beyond the percentage.</h2><button type="button" class="di-i" data-title="Equivalent reporting time" aria-label="About this chart" aria-describedby="i-beyond">i</button><span class="sr-only" id="i-beyond">Readings × 10 minutes. It is not a confirmed length of exposure.
+A stricter count adds only gaps of 11 minutes or less between two readings that were both this high: <b data-out="adjacent">94.10 hours</b>.
+The level is set by the slider in “How frequently were higher concentrations recorded?”</span></header>
+      <div class="di-two">
+        <div><div class="di-big" data-out="percent">3.97%</div><div class="di-sub">of readings</div></div>
+        <div><div class="di-big di-hot" data-out="hours">111.5 h</div><div class="di-sub">equivalent reporting time</div></div>
+      </div>
+      <div class="di-strip" aria-hidden="true"><i></i></div>
+      <p class="di-line" data-out="count">669 of 16,846 readings at or above 4 pCi/L</p>
+      <div class="di-hoursgrid" aria-hidden="true"></div>
+      <p class="di-line" data-out="key">4.6 days in all.</p>
+    </section>
+
+    <section class="di-card " id="di-dist">
+      <header class="di-bar"><h2>How radon concentrations are distributed.</h2><button type="button" class="di-i" data-title="Distribution" aria-label="About this chart" aria-describedby="i-dist">i</button><span class="sr-only" id="i-dist">16,846 valid readings from two standard devices. They describe those devices, not homes in general.
+Colors mark ranges. No color means a level is safe.
+Scale gives every pCi/L the same width and adds a smoothed curve worked out from the readings.</span><div class="di-tools"></div></header>
+      <div class="di-plot"></div>
+      <table class="di-static"><thead><tr><th scope="col">Range (pCi/L)</th><th scope="col">Readings</th><th scope="col">Share</th></tr></thead><tbody><tr><th scope="row">0–1</th><td>8,280</td><td>49.15%</td></tr><tr><th scope="row">1–2</th><td>5,466</td><td>32.45%</td></tr><tr><th scope="row">2–3</th><td>1,997</td><td>11.85%</td></tr><tr><th scope="row">3–4</th><td>434</td><td>2.58%</td></tr><tr><th scope="row">4–6</th><td>338</td><td>2.01%</td></tr><tr><th scope="row">6–8</th><td>172</td><td>1.02%</td></tr><tr><th scope="row">8–12</th><td>118</td><td>0.70%</td></tr><tr><th scope="row">12 or more</th><td>41</td><td>0.24%</td></tr></tbody></table>
+      <button type="button" class="di-link di-foot-link" id="di-raw-open" hidden>View raw statistics <span aria-hidden="true">→</span></button>
+    </section>
+
+    <section class="di-card " id="di-exceed">
+      <header class="di-bar"><h2>How frequently were higher concentrations recorded?</h2><button type="button" class="di-i" data-title="Higher concentrations" aria-label="About this chart" aria-describedby="i-exceed">i</button><span class="sr-only" id="i-exceed">Counts readings at or above the level you choose. 4 pCi/L is the EPA action level, which applies to longer-term averages.
+Equivalent reporting time is readings × 10 minutes, not a confirmed length of exposure.</span></header>
+      <dl class="di-three">
+        <div><dd data-out="count">669</dd><dt>readings</dt></div>
+        <div><dd data-out="percent">3.97%</dd><dt>of all readings</dt></div>
+        <div><dd class="di-hot" data-out="hours">111.5 h</dd><dt>equivalent reporting time</dt></div>
+      </dl>
+      <div class="di-level"><label for="di-level">At or above</label><output for="di-level" data-out="level">4 pCi/L</output></div>
+      <div class="av-control di-levels"><input type="range" id="di-level" min="1" max="10" step="0.25" value="4"></div>
+      <div class="di-presets" role="group" aria-label="Common levels, pCi/L"><button type="button" data-level="1">1</button><button type="button" data-level="2">2</button><button type="button" data-level="4">4</button><button type="button" data-level="6">6</button><button type="button" data-level="8">8</button><button type="button" data-level="10">10</button></div>
+    </section>
+
+    <section class="di-card " id="di-hours">
+      <header class="di-bar"><h2>How measurements vary throughout the day.</h2><button type="button" class="di-i" data-title="Time of day" aria-label="About this chart" aria-describedby="i-hours">i</button><span class="sr-only" id="i-hours">US Central time, midnight at the top. Each day and device is averaged by hour first. Differences between hours are small next to differences between days, and the data can’t say what causes them.</span><div class="di-tools"></div></header>
+      <div class="di-plot"></div>
+      <table class="di-static"><thead><tr><th scope="col">Hour</th><th scope="col">Median (pCi/L)</th><th scope="col">Average (pCi/L)</th><th scope="col">4 or more</th><th scope="col">Sensor-days</th></tr></thead><tbody><tr><th scope="row">12 AM</th><td>1.06</td><td>1.36</td><td>4.0%</td><td>146</td></tr><tr><th scope="row">1 AM</th><td>1.03</td><td>1.34</td><td>4.8%</td><td>144</td></tr><tr><th scope="row">2 AM</th><td>1.08</td><td>1.32</td><td>5.1%</td><td>146</td></tr><tr><th scope="row">3 AM</th><td>1.06</td><td>1.33</td><td>5.1%</td><td>146</td></tr><tr><th scope="row">4 AM</th><td>0.99</td><td>1.37</td><td>5.8%</td><td>146</td></tr><tr><th scope="row">5 AM</th><td>1.03</td><td>1.37</td><td>5.1%</td><td>147</td></tr><tr><th scope="row">6 AM</th><td>0.93</td><td>1.34</td><td>4.9%</td><td>147</td></tr><tr><th scope="row">7 AM</th><td>1.1</td><td>1.37</td><td>4.1%</td><td>141</td></tr><tr><th scope="row">8 AM</th><td>1.02</td><td>1.35</td><td>4.4%</td><td>150</td></tr><tr><th scope="row">9 AM</th><td>0.96</td><td>1.36</td><td>3.4%</td><td>149</td></tr><tr><th scope="row">10 AM</th><td>0.97</td><td>1.37</td><td>3.9%</td><td>145</td></tr><tr><th scope="row">11 AM</th><td>0.91</td><td>1.31</td><td>3.3%</td><td>151</td></tr><tr><th scope="row">12 PM</th><td>0.97</td><td>1.33</td><td>3.4%</td><td>146</td></tr><tr><th scope="row">1 PM</th><td>0.99</td><td>1.32</td><td>3.0%</td><td>147</td></tr><tr><th scope="row">2 PM</th><td>1.03</td><td>1.28</td><td>3.2%</td><td>144</td></tr><tr><th scope="row">3 PM</th><td>1.03</td><td>1.27</td><td>3.4%</td><td>142</td></tr><tr><th scope="row">4 PM</th><td>0.92</td><td>1.16</td><td>3.3%</td><td>150</td></tr><tr><th scope="row">5 PM</th><td>0.88</td><td>1.14</td><td>2.6%</td><td>150</td></tr><tr><th scope="row">6 PM</th><td>0.92</td><td>1.15</td><td>3.0%</td><td>144</td></tr><tr><th scope="row">7 PM</th><td>0.91</td><td>1.12</td><td>2.3%</td><td>147</td></tr><tr><th scope="row">8 PM</th><td>0.95</td><td>1.15</td><td>2.8%</td><td>148</td></tr><tr><th scope="row">9 PM</th><td>0.97</td><td>1.25</td><td>4.4%</td><td>145</td></tr><tr><th scope="row">10 PM</th><td>1.01</td><td>1.38</td><td>5.5%</td><td>146</td></tr><tr><th scope="row">11 PM</th><td>1.01</td><td>1.37</td><td>4.7%</td><td>145</td></tr></tbody></table>
+    </section>
+
+    <section class="di-card av" id="di-availability" data-src="assets/data/monitoring-availability.json">
+      <header class="di-bar"><h2>Estimated monitoring availability.</h2><button type="button" class="di-i" data-title="Estimated availability" aria-label="About this chart" aria-describedby="i-av">i</button><span class="sr-only" id="i-av">Worked out from gaps between readings, July 28 to November 12, 2026. It is not verified hardware uptime.
+A gap counts as an interruption only when it is longer than the tolerance you choose.</span></header>
+      <div class="av-figures">
+        <div class="av-value">95.20%</div>
+        <div class="av-tolerance"><span class="av-lbl">Interruption tolerance</span> <span class="av-minutes">30 min</span></div>
+      </div>
+      <div class="av-chart"></div>
+      <div class="av-control"><input type="range" min="10" max="60" step="1" value="30" aria-label="Interruption tolerance in minutes"></div>
+    </section>
+
+    <section class="di-card " id="di-gaps">
+      <header class="di-bar"><h2>Reporting intervals.</h2><button type="button" class="di-i" data-title="Reporting intervals" aria-label="About this chart" aria-describedby="i-gaps">i</button><span class="sr-only" id="i-gaps">Minutes between one valid reading and the next. 16,844 intervals in all, standard devices only.
+Most sit near multiples of 10 minutes, which is why the availability curve climbs in steps.
+Log starts at 1 and makes small counts look larger than they are.</span><div class="di-tools"></div></header>
+      <div class="di-plot"></div>
+      <table class="di-static"><thead><tr><th scope="col">Interval</th><th scope="col">Count</th></tr></thead><tbody><tr><th scope="row">0–10 minutes</th><td>12,726</td></tr><tr><th scope="row">Over 10–20 minutes</th><td>3,116</td></tr><tr><th scope="row">Over 20–30 minutes</th><td>728</td></tr><tr><th scope="row">Over 30–40 minutes</th><td>197</td></tr><tr><th scope="row">Over 40–50 minutes</th><td>48</td></tr><tr><th scope="row">Over 50–60 minutes</th><td>14</td></tr><tr><th scope="row">Over 60 minutes</th><td>15</td></tr></tbody></table>
+    </section>
+
+    <section class="di-card " id="di-coverage">
+      <header class="di-bar"><h2>Reporting coverage.</h2><button type="button" class="di-i" data-title="Reporting coverage" aria-label="About this chart" aria-describedby="i-cov">i</button><span class="sr-only" id="i-cov">The share of expected 10-minute windows that hold a valid reading. Availability asks a different question: how much time wasn’t part of a longer interruption.</span></header>
+      <div class="di-covered">
+        <div class="di-ring"></div>
+        <dl>
+          <div class="is-part"><dd>16,837</dd><dt>windows with a valid reading</dt></div>
+          <div class="is-rest"><dd>5,218</dd><dt>windows without one</dt></div>
+          <div><dd>22,055</dd><dt>expected windows</dt></div>
+        </dl>
+      </div>
+      <p class="di-static">Reporting coverage: 76.34%.</p>
+    </section>
+  </div>
+
+  <button type="button" class="btn btn-outline di-more-btn" id="di-more-open" hidden>See additional statistics <span aria-hidden="true">→</span></button>
+  <noscript><p class="di-line">More figures as CSV: <a href="assets/data/analysis/concentration-summary.csv">summary</a>, <a href="assets/data/analysis/average-vs-peak.csv">average and peak</a>, <a href="assets/data/analysis/daily-variability.csv">daily variability</a>, <a href="assets/data/analysis/episode-distribution.csv">episodes</a>, <a href="assets/data/analysis/monthly-collection.csv">monthly records</a>, <a href="assets/data/analysis/threshold-exceedance.csv">levels</a>, <a href="assets/data/analysis/availability-curve.csv">availability</a>.</p></noscript>
+
+  <!-- ── Raw statistics ── -->
+  <dialog class="di-dialog di-raw" id="di-raw" aria-labelledby="di-raw-title">
+    <div class="di-dialog-bar"><h2 id="di-raw-title">Raw statistics</h2><button type="button" class="di-x" data-close aria-label="Close">×</button></div>
+    <dl class="di-numbers"><div><dt>Mean</dt><dd>1.348 pCi/L</dd></div><div><dt>Median</dt><dd>1.027 pCi/L</dd></div><div><dt>Sample standard deviation</dt><dd>1.458 pCi/L</dd></div><div><dt>25th percentile</dt><dd>0.459 pCi/L</dd></div><div><dt>75th percentile</dt><dd>1.730 pCi/L</dd></div><div><dt>90th percentile</dt><dd>2.541 pCi/L</dd></div><div><dt>95th percentile</dt><dd>3.405 pCi/L</dd></div><div><dt>99th percentile</dt><dd>7.786 pCi/L</dd></div><div><dt>Maximum</dt><dd>17.459 pCi/L</dd></div><div><dt>Sample count</dt><dd>16,846</dd></div></dl>
+    <p class="di-note">Totals across two devices, not individual readings.</p>
+  </dialog>
+
+  <!-- ── Additional statistics: filled by js/data-explorer.js when opened ── -->
+  <dialog class="di-dialog dx" id="di-more" aria-labelledby="di-more-title">
+    <div class="di-dialog-bar"><h2 id="di-more-title">Additional statistics</h2><button type="button" class="di-x" data-close aria-label="Close">×</button></div>
+    <div class="dx-body">
+      <div class="dx-nav" role="group" aria-label="Category"></div>
+      <div class="dx-view" aria-live="polite"><p class="di-note">Loading…</p></div>
+    </div>
+  </dialog>
+  <template id="dx-method">
+    <div class="dx-method">
+      <h4>Which records are used</h4>
+      <p>The 29,445 records come from two standard devices (July 28 to November 12) and one earlier legacy stream (April 23 to May 22). A record isn't always a separate measurement. Everything about radon levels and reliability uses only the 16,846 valid standard readings.</p>
+      <p>Legacy records measure a different quantity on a different schedule, and have no measurement time of their own. Their dates come from when each record was created, so treat them as approximate. All dates and hours use US Central time.</p>
+      <h4>Estimated availability</h4>
+      <p>Within each device's readings, we measure the gap <var>g</var> between one valid reading and the next, never between two devices. You choose a tolerance <var>T</var>. Gaps longer than <var>T</var> count as suspected interruptions, and the time beyond the expected 10 minutes counts as interrupted.</p>
+      <p class="di-formula">Availability(T) = 100 × [1 − sum(g − 10 min, for gaps where g &gt; T) ÷ sum(all gaps)]</p>
+      <p>This is an estimate, not verified hardware uptime. A gap could come from the hardware, the connection, a power cut, a missed transmission, or something else, and the data can't show which.</p>
+      <h4>Reporting coverage</h4>
+      <p>The share of 10-minute windows, between each device's first and last reading, that contain a valid reading: 16,837 of 22,055, or 76.34%.</p>
+      <h4>Time of day and the smoothed curve</h4>
+      <p>Readings are averaged within each device, day and hour first, so an hour with many readings doesn't outweigh one with few. An hour needs at least three readings to count. The curve in the distribution chart is a kernel density estimate worked out from the readings (Gaussian, 0.12 pCi/L wide, reflected at zero).</p>
+      <h4>What these figures can't tell you</h4>
+      <p>Two devices are too few to describe Iowa homes, or homes in general. High readings here aren't a diagnosis of anyone's health risk. To know about your own home, test it. The <a href="https://www.epa.gov/radon" target="_blank" rel="noopener">EPA's radon pages</a> explain how.</p>
+      <h4>Privacy</h4>
+      <p>This page uses fixed totals prepared in advance and never connects to our live database. It shows summaries by day and week, including each day's highest reading. It doesn't include device names, locations, or the full list of readings.</p>
+    </div>
+  </template>
+</main>
+
+<!-- ── Footer ── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <a href="index.html"><img src="images/logoclear.jpeg" alt="ClearSkies"></a>
+      </div>
+      <div class="footer-tagline">Community Radon Monitoring Initiative<br>Johnston, Iowa</div>
+    </div>
+    <nav class="footer-nav">
+      <div class="footer-col">
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="login.html">Device Login</a></li>
+          <li><a href="data-insights.html">Data Insights</a></li>
+          <li><a href="recognition.html">Recognition</a></li>
+          <li><a href="team.html">Team</a></li>
+          <li><a href="get-involved.html">Get Involved</a></li>
+          <li><a href="internships.html">Internships</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Links</h4>
+        <ul>
+          <li><a href="https://hcb.hackclub.com/donations/start/clearskies" target="_blank" rel="noopener">Donate (HCB)</a></li>
+          <li><a href="https://gofund.me/b8601a1a9" target="_blank" rel="noopener">GoFundMe</a></li>
+          <li><a href="https://www.instagram.com/clearskies.ia/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.linkedin.com/company/clearskies515/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://www.epa.gov/radon" target="_blank" rel="noopener">EPA Radon Info</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 ClearSkies. All rights reserved.</span>
+    <span class="sponsor-badge"><img src="images/hackclub.png" alt="HCB">Fiscally sponsored by HCB</span>
+    <span>Built with reliable hardware &amp; firmware.</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/animations.js"></script>
+<script src="js/monitoring-availability.js"></script>
+<script src="js/data-insights.js"></script>
+</body>
+</html>

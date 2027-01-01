@@ -43,6 +43,18 @@ Original illustrative model made for this site. Not a copy of the RD200's real i
 - Signal board: a generic, procedurally generated 62 mm board. It is not FTLab's circuit or layout. Its resistor,
   capacitor, diode, transistor and QFN shapes are reused from the MIT-licensed ESP32 project above.
 
+## suburban-house.glb
+House derived from **City Kit (Suburban) 2.0**, model `building-type-h`, by Kenney, https://kenney.nl/assets/city-kit-suburban
+License: Creative Commons Zero (CC0 1.0), as stated on that page and in the pack's License.txt. Credit is optional.
+Retrieved 2026-12-31. The official download could not be reached from the build machine, so the file came from a copy of the
+same pack in the public repository https://github.com/neilsh/stunt-reel, which includes Kenney's License.txt.
+
+Changes: scaled to about 7.2 m wide, turned so the gable faces forward, solar panels removed, recolored to the ClearSkies
+palette, split into named parts, texture dropped.
+Added, original to this site: interior floor and ceiling, stairwell, basement walls, slab with a crack, wall joint and pipe
+gap, table, three-layer soil block, section faces. These are illustrative, not engineering drawings, and the three openings
+are drawn wider than real ones so they can be seen.
+
 ## js/vendor/three-showcase.min.js
 three.js r188, MIT License, (c) 2010-2026 three.js authors; see js/vendor/three-LICENSE.txt. Prebuilt with only the parts this page uses.
 
@@ -52,3 +64,4 @@ Run from assets/models/source:
     python esp32.py "ESP32 Dev Kit.kicad_pcb" ../esp32-devkit-v1.glb
     python internals.py ../detector-internals.glb
     python radoneye.py ../radoneye-rd200.glb
+    python house.py building-type-h.glb ../suburban-house.glb      (also needs trimesh, networkx)

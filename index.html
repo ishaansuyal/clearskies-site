@@ -14,7 +14,9 @@
   <link rel="apple-touch-icon" href="favicon.png">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/data-insights.css">
   <link rel="stylesheet" href="css/hardware-showcase.css">
+  <link rel="stylesheet" href="css/radon-science.css">
 </head>
 <body>
 
@@ -41,6 +43,7 @@
     <ul class="nav-links">
       <li><a href="index.html" class="active" aria-current="page">Home</a></li>
       <li><a href="login.html">Device Login</a></li>
+      <li><a href="data-insights.html">Data Insights</a></li>
       <li><a href="recognition.html">Recognition</a></li>
       <li><a href="team.html">Team</a></li>
       <li><a href="get-involved.html">Get Involved</a></li>
@@ -70,64 +73,27 @@
       </div>
     </div>
 
-    <!-- Sensor readout panel -->
-    <div class="sensor-unit" role="img" aria-label="Illustrative example of a sensor readout, not a live reading">
-      <div class="sensor-header">
+    <!-- Historical monitoring availability. Static totals from assets/data, never the live database. -->
+    <div class="sensor-unit av" data-src="assets/data/monitoring-availability.json">
+      <div class="av-kicker">Historical System Performance</div>
+      <h2 class="av-title">Monitoring Availability</h2>
+      <div class="av-figures">
         <div>
-          <div class="sensor-id">CS-RD200 &nbsp;//&nbsp; UNIT-001</div>
-          <div class="sensor-loc">Johnston, Iowa</div>
+          <div class="av-value">95.20%</div>
+          <div class="av-lbl">Estimated, not measured uptime</div>
         </div>
-        <div class="sensor-status">
-          <span class="status-text">Live</span>
-          <span class="status-dot"></span>
-        </div>
-      </div>
-
-      <div class="reading-display">
-        <div class="reading-label">Current Radon Level</div>
-        <div class="reading-value" id="reading-value">2.4</div>
-        <div class="reading-unit">pCi / L</div>
-      </div>
-
-      <div class="chart-label">24-hr Reading History &nbsp;·&nbsp; 10-min intervals</div>
-      <div class="mini-chart" id="mini-chart"></div>
-
-      <div class="scale-section">
-        <div class="scale-track-wrap">
-          <div class="scale-track">
-            <div class="scale-seg seg-safe"></div>
-            <div class="scale-seg seg-moderate"></div>
-            <div class="scale-seg seg-action"></div>
-          </div>
-          <div class="scale-marker" id="scale-marker" style="left:30%"></div>
-        </div>
-        <div class="scale-labels">
-          <span>0</span>
-          <span>2 &nbsp;caution</span>
-          <span>4 &nbsp;EPA action</span>
-          <span>8+ pCi/L</span>
+        <div class="av-tolerance">
+          <div class="av-minutes">30 min</div>
+          <div class="av-lbl">Interruption tolerance</div>
         </div>
       </div>
-
-      <div class="sensor-meta">
-        <div class="meta-item">
-          <div class="meta-lbl">Last Updated</div>
-          <div class="meta-val" id="sensor-time">--:--:--</div>
-        </div>
-        <div class="meta-item">
-          <div class="meta-lbl">Poll Interval</div>
-          <div class="meta-val">10 MIN</div>
-        </div>
-        <div class="meta-item">
-          <div class="meta-lbl">Sensor</div>
-          <div class="meta-val">RD200</div>
-        </div>
-        <div class="meta-item">
-          <div class="meta-lbl">Firmware</div>
-          <div class="meta-val">ESPHome</div>
-        </div>
+      <div class="av-chart"></div>
+      <div class="av-control">
+        <input type="range" min="10" max="60" step="1" value="30" aria-label="Interruption tolerance in minutes">
+        <div class="av-ends" aria-hidden="true"><span>10 min</span><span>60 min</span></div>
       </div>
-      <p class="sensor-disclaimer">Illustrative example, not a real reading — see your device's live data on the <a href="login.html">dashboard</a>.</p>
+      <p class="av-note">Historical estimate based on gaps between readings, July 28 to November 12, 2026. A gap counts as an interruption only when it is longer than the tolerance.</p>
+      <a class="av-more" href="data-insights.html">Explore Data Insights <span aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
@@ -178,6 +144,38 @@
   </div>
 </section>
 
+<!-- ── The Problem, continued: how radon gets in ── -->
+<section class="section hw rs" id="radon-science" aria-labelledby="radon-science-title"
+  data-three="js/vendor/three-showcase.min.js"
+  data-house="assets/models/suburban-house.glb"
+  data-radoneye="assets/models/radoneye-rd200.glb">
+  <div class="hw-track">
+    <div class="hw-pin">
+      <div class="container">
+        <h2 class="section-title" id="radon-science-title">How radon enters your home.</h2>
+        <p class="section-sub">Radon occurs naturally underground and can enter buildings through small openings in their foundations, accumulating in indoor air.</p>
+
+        <div class="hw-viewport">
+          <img class="hw-poster" src="assets/models/radon-still.webp" width="1184" height="620" alt="Cutaway model of an ordinary house above its basement and soil. Peach dots drift through the soil, pass through a crack, a wall joint and a pipe gap in the foundation, and spread indoors, where a small ClearSkies detector sits on a table." loading="lazy" decoding="async">
+          <div class="hw-tags" aria-hidden="true"></div>
+        </div>
+
+        <div class="hw-foot">
+          <p>Illustrative visualization of radon entry and accumulation. Not a quantitative concentration or airflow simulation.</p>
+          <div class="hw-live"><a class="rs-source" href="https://www.epa.gov/radon/how-does-radon-get-your-home" target="_blank" rel="noopener">Source: U.S. EPA</a><button type="button" class="hw-replay" hidden>Replay</button></div>
+        </div>
+
+        <dl class="hw-text">
+          <div><dt data-rs="soil">Radon in soil</dt><dd data-short="Naturally occurring radon">Radon is a radioactive gas that forms naturally as uranium in soil and rock decays. It moves through the ground as part of soil gas.</dd></div>
+          <div><dt data-rs="openings">Foundation openings</dt><dd data-short="Enters through foundation openings">Air pressure indoors is usually lower than in the soil, so a house can draw soil gas in through cracks, joints and gaps around pipes. Any home can have a problem, old or new, with or without a basement.</dd></div>
+          <div><dt data-rs="indoor">Indoor accumulation</dt><dd data-short="Can accumulate indoors">Once inside, radon can be trapped and build up. You cannot see it or smell it, so testing is the only way to know your level.</dd></div>
+          <div><dt data-rs="detector">ClearSkies detector</dt><dd data-short="ClearSkies monitors indoor radon levels">ClearSkies monitors indoor radon levels over time. Monitoring does not remove radon. It shows when a home needs mitigation.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
 <div class="divider"></div>
 
 <!-- ── Solution ── -->
@@ -215,8 +213,7 @@
         <strong>One-time tests only show a snapshot.</strong>
         Radon levels fluctuate with weather, season, HVAC cycles, and soil pressure.
         A 48-hour canister test can completely miss spikes that a continuous monitor would catch
-        within hours. The bar chart in the readout above illustrates exactly this: elevated readings
-        that come and go, invisible to any single-point test.
+        within hours.
       </p>
     </div>
   </div>
@@ -341,6 +338,7 @@
         <ul>
           <li><a href="index.html">Home</a></li>
           <li><a href="login.html">Device Login</a></li>
+          <li><a href="data-insights.html">Data Insights</a></li>
           <li><a href="recognition.html">Recognition</a></li>
           <li><a href="team.html">Team</a></li>
           <li><a href="get-involved.html">Get Involved</a></li>
@@ -374,6 +372,8 @@
 
 <script src="js/main.js"></script>
 <script src="js/animations.js"></script>
+<script src="js/monitoring-availability.js"></script>
+<script src="js/radon-science.js"></script>
 <script src="js/hardware-showcase.js"></script>
 </body>
 </html>
