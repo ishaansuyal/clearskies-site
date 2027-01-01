@@ -1,0 +1,68 @@
+/* ── free-monitors.css ── free-radon-monitors.html. Layout only: colours, type and buttons come from style.css,
+   chart colours from data-insights.css. ── */
+.fm .hero { min-height: 0; padding: 56px 28px 40px; }
+.fm h1 { font-size: clamp(2rem, 4.1vw, 3.35rem); color: var(--text-primary); }
+.fm h1 span { display: block; color: var(--accent); }
+.fm h1 b { font-weight: inherit; white-space: nowrap; }
+.fm .hero-text .mission { max-width: 460px; margin-bottom: 26px; }
+.fm-small { margin-top: 14px; font-size: 0.78rem; color: var(--text-on-sky); }
+.fm-model { position: relative; height: 400px; }
+.fm-model canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity 600ms ease; }
+.fm-model.is-ready canvas { opacity: 1; }
+.fm-model img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+
+.fm-icon { flex: none; width: 20px; height: 20px; fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.fm-points { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 56px; list-style: none; margin: 0 auto; padding: 18px 28px; max-width: 1080px; border-block: 1px solid var(--border); }
+.fm-points li { display: flex; align-items: center; gap: 10px; font-size: 0.92rem; color: var(--text-on-sky); }
+
+.fm .section { padding: 60px 0; }
+.fm-table { width: 100%; margin-top: 28px; border-collapse: collapse; background: var(--bg-panel); border: 1px solid var(--border); }
+.fm-table th, .fm-table td { padding: 14px 20px; text-align: left; font-size: 0.92rem; font-weight: 400; border-bottom: 1px solid var(--border-dim); }
+.fm-table thead th { font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-muted); }
+.fm-table td { color: var(--text-muted); }
+.fm-table .is-us { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.fm-table .is-us > * { color: var(--accent); font-weight: 500; }
+.fm-source { margin-top: 12px; font-size: 0.78rem; color: var(--text-on-sky); }
+
+.fm-split { display: grid; grid-template-columns: 1fr 1.1fr; gap: 44px; align-items: center; }
+.fm-next, .fm-flow + p { margin-top: 24px; }
+.fm-ask { margin-top: 20px; font-size: 0.92rem; color: var(--text-on-sky); }
+.fm-chart { margin: 0; padding: 18px 20px; background: var(--bg-panel); border: 1px solid var(--border); border-radius: 6px; box-shadow: var(--shadow-card); }
+.fm-chart figcaption { margin-bottom: 10px; font-size: 0.84rem; color: var(--text-primary); }
+.fm-chart svg { display: block; width: 100%; height: auto; }
+.fm-chart p { margin-top: 8px; font-size: 0.76rem; color: var(--text-muted); }
+
+.fm-flow { display: flex; align-items: center; list-style: none; margin: 30px 0 0; padding: 0; }
+.fm-flow li { display: flex; flex-direction: column; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-primary); text-align: center; }
+.fm-flow li + li { flex: 1; flex-direction: row; }
+.fm-flow li + li::before { content: ''; flex: 1; height: 1px; margin: 0 14px; background: var(--border); }
+.fm-flow span { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.fm-flow .fm-icon { width: 26px; height: 26px; }
+
+.fm-faq { margin-top: 20px; border-top: 1px solid var(--border); interpolate-size: allow-keywords; }
+.fm-faq details { border-bottom: 1px solid var(--border); }
+.fm-faq summary { display: flex; justify-content: space-between; gap: 20px; padding: 16px 0; cursor: pointer; list-style: none; color: var(--text-primary); }
+.fm-faq summary::-webkit-details-marker { display: none; }
+.fm-faq summary::after { content: '+'; font-family: var(--font-mono); color: var(--accent); }
+.fm-faq [open] summary::after { content: '−'; }
+.fm-faq summary:hover { color: var(--accent); }
+.fm-faq p { max-width: 680px; padding-bottom: 18px; font-size: 0.92rem; line-height: 1.6; color: var(--text-on-sky); }
+@media (prefers-reduced-motion: no-preference) {
+  .fm-faq details::details-content { height: 0; overflow: clip; transition: height 260ms ease, content-visibility 260ms allow-discrete; }
+  .fm-faq [open]::details-content { height: auto; }
+}
+@media (max-width: 820px) {
+  .fm-split { grid-template-columns: 1fr; gap: 28px; }
+  .fm-model { height: 300px; }
+  .fm .section { padding: 44px 0; }
+}
+@media (max-width: 620px) {
+  .fm-chart { padding: 16px 12px; }
+  .fm-chart .ch-label { font-size: 15px; }
+  .fm-points { flex-direction: column; align-items: flex-start; padding-block: 16px; }
+  .fm-table th, .fm-table td { padding: 12px 14px; }
+  .fm-flow { flex-direction: column; align-items: flex-start; }
+  .fm-flow li, .fm-flow li + li { flex-direction: column; align-items: flex-start; }
+  .fm-flow span, .fm-flow li { flex-direction: row; align-items: center; gap: 14px; }
+  .fm-flow li + li::before { flex: none; width: 1px; height: 18px; margin: 4px 0 4px 13px; }
+}

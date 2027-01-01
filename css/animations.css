@@ -87,7 +87,7 @@
 
 /* ── Header nav ── */
 body > nav .nav-links a { position: relative; }
-@media (min-width: 901px) {
+@media (min-width: 1001px) {
   body > nav .nav-links a { padding: 8px 0; }
   body > nav .nav-links a::after {
     content: '';
@@ -103,7 +103,7 @@ body > nav .nav-links a { position: relative; }
   body > nav .nav-links a:focus-visible::after,
   body > nav .nav-links a.active::after { transform: scaleX(1); }
 }
-@media (max-width: 900px) {
+@media (max-width: 1000px) {
   /* Same open/closed class as before, but closed is now "hidden" instead of
      "display: none", so it can ease and still stays out of the tab order. */
   .nav-links {
