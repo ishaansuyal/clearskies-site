@@ -1,0 +1,132 @@
+[
+  {
+    "id": "Dgg6IJqFjL6",
+    "title": "ClearSkies Wrapped 2026",
+    "date": "2026-12-03",
+    "category": "progress",
+    "description": "Year-in-review carousel",
+    "image": "assets/images/instagram/wrapped-2026.jpg",
+    "postUrl": "https://www.instagram.com/clearskies.ia/p/Dgg6IJqFjL6/",
+    "altText": "ClearSkies Wrapped 2026 — Year-in-review carousel",
+    "placements": [
+      "get-involved",
+      "team-optional"
+    ],
+    "getInvolved": {
+      "label": "Our Progress",
+      "order": 3
+    }
+  },
+  {
+    "id": "DgLZ20_m6cb",
+    "title": "Monthly Update",
+    "date": "2026-11-25",
+    "category": "monthly-update",
+    "description": "Outreach, data, installation and media",
+    "image": "assets/images/instagram/monthly-update-2026-11-25.jpg",
+    "postUrl": "https://www.instagram.com/clearskies.ia/p/DgLZ20_m6cb/",
+    "altText": "Monthly Update — Outreach, data, installation and media",
+    "placements": [
+      "team"
+    ]
+  },
+  {
+    "id": "DflLnAFEaER",
+    "title": "Research Presentation",
+    "date": "2026-11-10",
+    "category": "progress",
+    "description": "Team presenting research at a poster session",
+    "image": "assets/images/instagram/poster-presentation-2026-11-10.jpg",
+    "postUrl": "https://www.instagram.com/clearskies.ia/p/DflLnAFEaER/",
+    "altText": "Research Presentation — Team presenting research at a poster session",
+    "placements": [
+      "get-involved-optional"
+    ],
+    "getInvolved": {
+      "label": "Research",
+      "order": 4
+    }
+  },
+  {
+    "id": "DeaNajWkcV-",
+    "title": "Monthly Update",
+    "date": "2026-10-12",
+    "category": "monthly-update",
+    "description": "Partnerships, outreach and project highlights",
+    "image": "assets/images/instagram/monthly-update-2026-10-12.jpg",
+    "postUrl": "https://www.instagram.com/clearskies.ia/p/DeaNajWkcV-/",
+    "altText": "Monthly Update — Partnerships, outreach and project highlights",
+    "placements": [
+      "team",
+      "get-involved"
+    ],
+    "getInvolved": {
+      "label": "Community Outreach",
+      "order": 1
+    }
+  },
+  {
+    "id": "DeXhHO4m6Mu",
+    "title": "Radon: The Invisible Gas in Your Home",
+    "date": "2026-10-11",
+    "category": "community-outreach",
+    "description": "Radon awareness infographic",
+    "image": "assets/images/instagram/radon-awareness-2026-10-11.jpg",
+    "postUrl": "https://www.instagram.com/clearskies.ia/p/DeXhHO4m6Mu/",
+    "altText": "Radon: The Invisible Gas in Your Home — Radon awareness infographic",
+    "placements": [
+      "get-involved-optional"
+    ],
+    "getInvolved": {
+      "label": "Radon Awareness",
+      "order": 5
+    }
+  },
+  {
+    "id": "Dc9bt59G-qV",
+    "title": "Monthly Update",
+    "date": "2026-09-06",
+    "category": "monthly-update",
+    "description": "Financing, projects and website",
+    "image": "assets/images/instagram/monthly-update-2026-09-06.jpg",
+    "postUrl": "https://www.instagram.com/clearskies.ia/p/Dc9bt59G-qV/",
+    "altText": "Monthly Update — Financing, projects and website",
+    "placements": [
+      "team"
+    ]
+  },
+  {
+    "id": "DcSDA67kSk_",
+    "title": "Meet the Interns",
+    "date": "2026-08-20",
+    "category": "team-updates",
+    "description": "Intern introductions carousel",
+    "image": "assets/images/instagram/meet-the-interns.jpg",
+    "postUrl": "https://www.instagram.com/clearskies.ia/p/DcSDA67kSk_/",
+    "altText": "Meet the Interns — Intern introductions carousel",
+    "placements": [
+      "get-involved"
+    ],
+    "getInvolved": {
+      "label": "Team Updates",
+      "order": 2
+    }
+  },
+  {
+    "id": "DbSYWzykdFk",
+    "title": "Introducing the ClearSkies Internship Program",
+    "date": "2026-07-27",
+    "category": "recruitment",
+    "description": "Internship program announcement",
+    "image": "assets/images/instagram/internship-program.jpg",
+    "postUrl": "https://www.instagram.com/clearskies.ia/p/DbSYWzykdFk/",
+    "altText": "Introducing the ClearSkies Internship Program — Internship program announcement",
+    "placements": [
+      "get-involved-optional"
+    ],
+    "getInvolved": {
+      "label": "Internships",
+      "order": 6
+    }
+  }
+]

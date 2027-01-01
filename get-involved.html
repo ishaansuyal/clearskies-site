@@ -13,6 +13,7 @@
   <link rel="apple-touch-icon" href="favicon.png">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/instagram.css">
 </head>
 <body>
 
@@ -85,6 +86,23 @@
   </div>
 </section>
 
+<!-- ── Connect with ClearSkies ── cards come from assets/data/instagram-posts.json ── -->
+<section class="section ig" data-posts="assets/data/instagram-posts.json" data-placement="get-involved" aria-labelledby="ig-title">
+  <div class="container ig-layout">
+    <div class="ig-head">
+      <h2 id="ig-title">Connect with ClearSkies</h2>
+      <div class="ig-arrows" hidden>
+        <button type="button" aria-label="Previous posts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" aria-label="Next posts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <div class="ig-main">
+      <ul class="ig-track"></ul>
+      <a class="btn btn-outline ig-follow" href="https://www.instagram.com/clearskies.ia/" target="_blank" rel="noopener">Follow @clearskies.ia</a>
+    </div>
+  </div>
+</section>
+
 <!-- ── CTA ── -->
 <div class="container">
   <div class="cta-block">
@@ -148,5 +166,6 @@
 
 <script src="js/main.js"></script>
 <script src="js/animations.js"></script>
+<script src="js/instagram.js"></script>
 </body>
 </html>
